@@ -1,8 +1,9 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import LineGradient from "../../components/LineGradient";
-import { projects } from "../../data/data";
+// import { projects } from "../../data/data";
 import ProjectCard from "./ProjectCard";
+import { useAppContext } from "../../providers/AppContextProvider";
 const item = {
   hidden: {
     opacity: 0,
@@ -35,6 +36,7 @@ const Projects = () => {
     once: true,
     margin: "0px 100px -50px 0px",
   });
+  const { projects } = useAppContext();
   // const itemVariants = {
   //   visible: {
   //     opacity: 1,
@@ -52,7 +54,7 @@ const Projects = () => {
     <section id="projects" className="container h-auto py-10">
       {/* Headings */}
       <motion.div
-        className="md:w-2/4 mx-auto text-center"
+        className="mx-auto text-center md:w-2/4"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
@@ -63,7 +65,7 @@ const Projects = () => {
         }}
       >
         <div>
-          <p className="font-semibold text-4xl ">
+          <p className="text-4xl font-semibold ">
             <span className="dark:text-yellow">Pro</span>jects
           </p>
           <div className="flex justify-center mt-5">
@@ -76,7 +78,7 @@ const Projects = () => {
       <div className="flex justify-center ">
         <motion.div
           key="projects"
-          className="grid md:grid-cols-2  gap-4 lg:gap-8"
+          className="grid gap-4 md:grid-cols-2 lg:gap-8"
           ref={ref}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}

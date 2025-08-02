@@ -1,8 +1,9 @@
 import LineGradient from "../../components/LineGradient";
 import { motion, useInView } from "framer-motion";
 import RefrenceCard from "./RefrenceCard";
-import { projects, refrenceProjects } from "../../data/data";
+// import { projects, refrenceProjects } from "../../data/data";
 import { useRef } from "react";
+import { useAppContext } from "../../providers/AppContextProvider";
 const itemVariants = {
   visible: {
     opacity: 1,
@@ -21,11 +22,12 @@ const RefrenceProjects = () => {
   const inView = useInView(ref, {
     once: true,
   });
+  const { referenceProjects } = useAppContext();
 
   return (
     <section className="mt-16">
       <motion.div
-        className="md:w-2/4  mb-16 mx-auto text-center"
+        className="mx-auto mb-16 text-center md:w-2/4"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
@@ -36,7 +38,7 @@ const RefrenceProjects = () => {
         }}
       >
         <div>
-          <p className="font-semibold text-4xl ">
+          <p className="text-4xl font-semibold ">
             Re<span className="dark:text-yellow">frences </span>
           </p>
           <div className="flex justify-center mt-5">
@@ -50,7 +52,7 @@ const RefrenceProjects = () => {
       {/* Refrence Projects */}
       <motion.div
         key="projects"
-        className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 "
+        className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 "
         ref={ref}
         initial="hidden"
         animate={inView ? "visible" : "hidden"}
@@ -66,7 +68,7 @@ const RefrenceProjects = () => {
           },
         }}
       >
-        {refrenceProjects.map((project, i) => (
+        {referenceProjects?.map((project, i) => (
           <motion.div
             className="mx-auto w-full min-h-[22.5rem]"
             key={i}

@@ -1,12 +1,14 @@
 import { useRef } from "react";
-import { experiences } from "../../data/data";
+// import { experiences } from "../../data/data";
 import TimelineCard from "./TimelineCard";
 import { motion, useInView } from "framer-motion";
+import { useAppContext } from "../../providers/AppContextProvider";
 const Timeline = () => {
   const ref = useRef();
   const inView = useInView(ref, {
     once: true,
   });
+  const { experiences } = useAppContext();
   return (
     <motion.div
       initial="hidden"

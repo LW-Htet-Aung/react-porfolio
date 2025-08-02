@@ -3,7 +3,8 @@ import Link from "./Link";
 
 const DesktopNav = ({ selectedPage, setSelectedPage }) => {
   return (
-    <div className="flex justify-between  sm:gap-6 md:gap-10 font-poppins text-sm font-medium">
+    <>
+      {/* <div className="flex justify-between text-sm font-medium sm:gap-6 md:gap-10 font-poppins"> */}
       {links.map((link, i) => (
         <Link
           key={i}
@@ -12,7 +13,8 @@ const DesktopNav = ({ selectedPage, setSelectedPage }) => {
           setSelectedPage={setSelectedPage}
         />
       ))}
-    </div>
+    </>
+    // </div>
   );
 };
 export default DesktopNav;

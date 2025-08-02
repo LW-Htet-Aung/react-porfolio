@@ -51,7 +51,7 @@ export const socialLinks = [
     id: 2,
     color: "#171515",
     icon: <FaGithub />,
-    to: "https://github.com/KiriTamazo",
+    to: "https://github.com/LW-Htet-Aung",
   },
   {
     id: 3,

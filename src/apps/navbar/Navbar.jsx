@@ -15,11 +15,11 @@ const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }) => {
       <motion.header
         initial={false}
         animate={{
-          width: isTopOfPage ? "100%" : "67%",
+          width: isTopOfPage ? "100%" : "fit-content",
           borderRadius: isTopOfPage ? "0rem" : "9999px", // full rounded
         }}
         transition={{ duration: 0.4, ease: "easeInOut" }}
-        className={`z-40 fixed top-0 left-0 right-0 py-3 md:py-6 mx-auto ${
+        className={`z-40 fixed top-0 left-0 right-0 py-3 md:py-4 mx-auto ${
           isTopOfPage
             ? ""
             : !isAboveSmallScreens
@@ -47,10 +47,9 @@ const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }) => {
                 initial={false}
                 animate={{
                   opacity: isTopOfPage ? 1 : 0,
-
-                  y: isTopOfPage ? 0 : "-20",
+                  x: isTopOfPage ? 0 : "-20",
                 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
                 className="text-3xl font-bold "
               >
                 LWHA
@@ -61,7 +60,7 @@ const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }) => {
             <motion.div
               className="flex justify-between text-sm font-medium sm:gap-6 md:gap-10 font-poppins"
               animate={{
-                x: isTopOfPage ? 0 : "-13%",
+                x: isTopOfPage ? 0 : "-7%",
               }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
             >
